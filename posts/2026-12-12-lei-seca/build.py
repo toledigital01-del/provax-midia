@@ -1,0 +1,33 @@
+import sys;sys.path.insert(0,'/home/claude/provax-midia/posts')
+from common import *
+def s1(d):
+    tag(d,'SÉRIE  LEI SECA',90,290)
+    d.text((90,420),'RECUSAR O',font=fit(d,'RECUSAR O',B,900,84),fill=WHITE)
+    d.text((90,520),'BAFÔMETRO',font=fit(d,'BAFÔMETRO',B,900,84),fill=WHITE)
+    d.text((90,630),'LIVRA DA',font=BI(92),fill=YEL);d.text((90,740),'MULTA?',font=BI(120),fill=YEL)
+    d.rectangle((90,885,400,895),fill=YEL)
+    para(d,'Certo ou errado, no estilo Cebraspe.',90,925,R(36),SOFT,860,48)
+    d.rounded_rectangle((90,1040,990,1120),40,fill=CARD,outline=YEL,width=4)
+    d.text((330,1062),'DESLIZE PARA VER  >',font=B(36),fill=WHITE)
+def s2(d):
+    tag(d,'ITEM INÉDITO · ESTILO CEBRASPE',90,290)
+    d.text((90,415),'Julgue o item:',font=B(56),fill=YEL)
+    d.rounded_rectangle((90,520,990,800),26,fill=CARD);d.rectangle((90,520,102,800),fill=YEL)
+    para(d,'A recusa do condutor a se submeter ao teste de alcoolemia não configura infração de trânsito.',135,555,R(46),WHITE,810,66)
+    d.text((90,840),'Certo ou errado? Pense antes de deslizar.',font=R(34),fill=SOFT)
+def s3(d):
+    tag(d,'GABARITO: ERRADO',90,290,fill=WHITE)
+    d.text((90,410),'Art. 165-A do CTB',font=B(62),fill=YEL)
+    y=para(d,'Recusar-se a teste, exame clínico, perícia ou outro procedimento que certifique a influência de álcool é infração gravíssima.',90,500,R(36),WHITE,880,50)
+    y=card(d,y+25,'Penalidade','Multa (dez vezes) e suspensão do direito de dirigir por 12 meses.',hf=34,bf=32)
+    card(d,y+20,'Medida administrativa','Recolhimento do documento de habilitação e retenção do veículo.',hf=34,bf=32)
+    d.text((90,1110),'Fonte: planalto.gov.br (CTB compilado)',font=R(26),fill=SOFT)
+def s4(d):
+    tag(d,'NÃO CONFUNDA',90,290)
+    d.text((90,400),'Infração',font=B(58),fill=WHITE);d.text((400,400),'x crime',font=BI(58),fill=YEL)
+    y=card(d,480,'Arts. 165 e 165-A: infração','Gravíssima, com multa e suspensão do direito de dirigir por 12 meses.',hf=32,bf=30,lh=40)
+    y=card(d,y+16,'Art. 306: crime','Detenção de 6 meses a 3 anos, multa e suspensão ou proibição de obter a habilitação. Constata-se com 0,3 mg/L de ar alveolar (ou 6 dg/L de sangue) ou sinais de alteração psicomotora.',hf=32,bf=30,lh=40)
+    cta(d,y+22,'TESTE A AULA 1 GRÁTIS · LINK NA BIO')
+    d.text((90,y+130),'Projeto independente, sem ligação com a PRF.',font=R(26),fill=SOFT)
+    print('s4 fim',y)
+for i,f in enumerate([s1,s2,s3,s4],1): slide('slide',i,f)
